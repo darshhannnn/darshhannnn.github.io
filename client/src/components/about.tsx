@@ -1,8 +1,8 @@
-import { GraduationCap, Briefcase, Award, MapPin, Download, BookOpen, Trophy } from 'lucide-react';
+import { GraduationCap, Award, MapPin, Download, BookOpen, Trophy } from 'lucide-react';
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
 
 const stats = [
-  { label: 'Projects Shipped', value: '14+', icon: Award, gradient: 'from-indigo-500 to-purple-500' },
+  { label: 'Projects Shipped', value: '27+', icon: Award, gradient: 'from-indigo-500 to-purple-500' },
   { label: 'IEEE Papers', value: '2', icon: BookOpen, gradient: 'from-cyan-500 to-blue-500' },
   { label: 'HackerRank Rank', value: '#826', icon: Trophy, gradient: 'from-amber-500 to-orange-500' },
 ];
@@ -11,20 +11,20 @@ const highlights = [
   {
     icon: GraduationCap,
     title: 'Education',
-    description: 'B.Tech CSE @ Amrita Vishwa Vidyapeetham — CGPA 7.8/10',
+    description: 'B.Tech CSE @ Amrita Vishwa Vidyapeetham — CGPA 7.8/10 (2022–2026)',
     gradient: 'from-indigo-500 to-purple-500',
-  },
-  {
-    icon: Briefcase,
-    title: 'Experience',
-    description: 'Software Dev Intern — FinTech-Oriented Systems (2025)',
-    gradient: 'from-cyan-500 to-blue-500',
   },
   {
     icon: Award,
     title: 'Publications',
-    description: 'IEEE ICCCNT 2025 • CICN 2025',
+    description: 'IEEE ICCCNT 2025 (IIT Indore) • CICN 2025 (NIT Goa)',
     gradient: 'from-emerald-500 to-teal-500',
+  },
+  {
+    icon: Trophy,
+    title: 'Achievements',
+    description: 'HackRx 6.0 Participant • HackerRank #826/1,773 • AeroHack Participant',
+    gradient: 'from-amber-500 to-orange-500',
   },
 ];
 
@@ -56,14 +56,15 @@ export default function About() {
               </p>
               <p>
                 Currently completing a B.Tech in CSE at Amrita Vishwa Vidyapeetham (CGPA 7.8/10.0, 2022–2026), 
-                I build at the intersection of machine learning, industrial control system security, and 
-                production-grade full-stack products. I've shipped 14+ projects spanning LSTM anomaly detectors, 
-                Gemini-powered NLP pipelines, SaaS starters, and mobile apps.
+                I build at the intersection of machine learning, agentic AI systems, and production-grade full-stack products.
+                I've shipped 27+ projects spanning LLM-powered document processing, anomaly detection, SaaS infrastructure,
+                mobile applications, and cloud-native systems.
               </p>
               <p>
-                Published IEEE researcher — primary paper at ICCCNT 2025 (IIT Indore) on 
-                "Interpretable Malware Detection Using a Self-Attention Augmented 1D CNN", and second paper 
-                at CICN 2025 (NIT Goa). Ranked #826/1,773 at HackerRank Orchestrate June 2026.
+                Published IEEE researcher — primary paper at ICCCNT 2025 (IIT Indore) on
+                "Interpretable Malware Detection Using a Self-Attention Augmented 1D CNN", and second paper
+                at CICN 2025 (NIT Goa). Ranked #826/1,773 at HackerRank Orchestrate June 2026 for building and deploying AI agents.
+                Participated in HackRx 6.0 with Parsely AI document processing platform.
               </p>
             </div>
 

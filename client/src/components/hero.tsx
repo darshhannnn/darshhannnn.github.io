@@ -118,7 +118,7 @@ export default function Hero() {
           className="flex flex-wrap items-center justify-center gap-3 mb-8"
           style={fadeIn(mounted, 0.35)}
         >
-          {['AI/ML Engineer', 'Full-Stack Developer', 'ICS Security Researcher'].map((title, i) => (
+          {['AI/ML Engineer', 'Full-Stack Developer', 'Agentic AI Systems'].map((title, i) => (
             <span key={i} className="flex items-center gap-3">
               <span className="text-xl sm:text-2xl font-medium text-white/60">{title}</span>
               {i < 2 && <span className="text-indigo-500/50">·</span>}
@@ -132,9 +132,9 @@ export default function Hero() {
           style={fadeIn(mounted, 0.5)}
         >
           Building at the intersection of{' '}
-          <span className="text-cyan-400 font-medium">machine learning</span>,{' '}
-          <span className="text-purple-400 font-medium">ICS security research</span>, and{' '}
-          <span className="text-indigo-400 font-medium">full-stack products</span>.
+          <span className="text-cyan-400 font-medium">agentic AI systems</span>,{' '}
+          <span className="text-purple-400 font-medium">LLM applications</span>, and{' '}
+          <span className="text-indigo-400 font-medium">production-grade full-stack products</span>.
         </p>
 
         {/* Buttons */}

@@ -1,6 +1,14 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Linkedin, Github, MessageCircle, CheckCircle, Loader2 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { Mail, Phone, MapPin, Send, Linkedin, Github, MessageCircle, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
+
+// ── EmailJS credentials ──────────────────────────────────────────────────────
+// Replace these with your real values from https://emailjs.com
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // e.g. 'service_abc123'
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // e.g. 'template_xyz456'
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // e.g. 'abcDEFghiJKL'
+// ────────────────────────────────────────────────────────────────────────────
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'darshankumarb3@gmail.com', href: 'mailto:darshankumarb3@gmail.com', gradient: 'from-indigo-500 to-purple-500' },
@@ -15,7 +23,7 @@ const socials = [
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   
   const header = useScrollReveal();
   const info = useScrollReveal({ threshold: 0.2 });
@@ -26,12 +34,29 @@ export default function Contact() {
     if (!form.name || !form.email || !form.message) return;
     
     setStatus('loading');
-    await new Promise(r => setTimeout(r, 1500));
-    setStatus('success');
-    setTimeout(() => {
-      setForm({ name: '', email: '', subject: '', message: '' });
-      setStatus('idle');
-    }, 3000);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          subject: form.subject || 'Portfolio Contact',
+          message: form.message,
+          reply_to: form.email,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setStatus('success');
+      setTimeout(() => {
+        setForm({ name: '', email: '', subject: '', message: '' });
+        setStatus('idle');
+      }, 3000);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 4000);
+    }
   };
 
   return (
@@ -147,11 +172,19 @@ export default function Contact() {
                     placeholder="Tell me about your project..."
                   />
                 </div>
+                {status === 'error' && (
+                  <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    Something went wrong. Please try again or email me directly.
+                  </div>
+                )}
                 <button
                   type="submit"
-                  disabled={status === 'loading' || status === 'success'}
+                  disabled={status === 'loading' || status === 'success' || status === 'error'}
                   className={`btn w-full ${
-                    status === 'success' ? 'bg-emerald-500 text-white' : 'btn-primary'
+                    status === 'success' ? 'bg-emerald-500 text-white' :
+                    status === 'error'   ? 'bg-red-500/20 text-red-400 cursor-not-allowed' :
+                    'btn-primary'
                   }`}
                 >
                   {status === 'loading' ? (
@@ -162,7 +195,12 @@ export default function Contact() {
                   ) : status === 'success' ? (
                     <>
                       <CheckCircle className="w-4 h-4" />
-                      Sent!
+                      Message Sent!
+                    </>
+                  ) : status === 'error' ? (
+                    <>
+                      <AlertCircle className="w-4 h-4" />
+                      Failed — Try Again Soon
                     </>
                   ) : (
                     <>

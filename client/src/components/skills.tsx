@@ -1,64 +1,76 @@
-import { Code, Server, Brain, Cloud, Database, Target, Zap } from 'lucide-react';
+import { Code, Server, Brain, Cloud, Database, Target, Zap, Cpu } from 'lucide-react';
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
 import ScrollReveal from './ScrollReveal';
 
 const categories = [
   {
-    icon: Code,
-    title: 'Full-Stack',
-    description: 'End-to-end web and mobile apps',
+    icon: Brain,
+    title: 'AI / LLM / NLP',
+    description: 'Applied AI systems, RAG, local inference',
     gradient: 'from-indigo-500 to-purple-500',
   },
   {
-    icon: Brain,
-    title: 'AI / ML',
-    description: 'Intelligent systems & research',
+    icon: Server,
+    title: 'Full-Stack / SaaS',
+    description: 'Web apps, APIs, auth, payments, databases',
     gradient: 'from-cyan-500 to-blue-500',
   },
   {
     icon: Cloud,
-    title: 'Cloud & DevOps',
-    description: 'Scalable infrastructure',
+    title: 'Cloud / Data Platforms',
+    description: 'Cloud-native ingestion, analytics, monitoring',
     gradient: 'from-emerald-500 to-teal-500',
   },
 ];
 
 const sections = [
   {
-    title: 'Frontend',
-    icon: Code,
+    title: 'Languages',
+    icon: Cpu,
     gradient: 'from-indigo-500 to-purple-500',
-    skills: ['React.js', 'Next.js', 'React Native', 'TypeScript', 'JavaScript', 'Angular', 'Tailwind CSS', 'Chart.js', 'Socket.io', 'Jetpack Compose', 'Material 3'],
-  },
-  {
-    title: 'Backend',
-    icon: Server,
-    gradient: 'from-cyan-500 to-blue-500',
-    skills: ['Node.js', 'Express', 'NestJS', 'Flask', 'FastAPI', 'REST APIs', 'WebSockets', 'JWT', 'Auth.js', 'Redis', 'Stripe', 'Prisma'],
+    skills: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Java', 'C++', 'SQL'],
   },
   {
     title: 'AI / ML',
     icon: Brain,
     gradient: 'from-purple-500 to-pink-500',
-    skills: ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'SARIMA', 'LSTM', 'MobileNetV2', 'FAISS', 'Hugging Face', 'OpenAI API', 'Gemini API', 'spaCy', 'NLTK', 'pandas', 'OpenCV'],
+    skills: ['TensorFlow/Keras', 'PyTorch', 'scikit-learn', 'SARIMA', 'LSTM Autoencoders', 'MobileNetV2', 'Sentence-Transformers', 'Hugging Face Transformers', 'Gemini API', 'OpenAI API', 'Ollama', 'spaCy', 'NLTK', 'pandas', 'NumPy', 'OpenCV'],
+  },
+  {
+    title: 'Retrieval & Evaluation',
+    icon: Zap,
+    gradient: 'from-cyan-500 to-blue-500',
+    skills: ['FAISS', 'ChromaDB', 'Semantic Search', 'Hybrid Retrieval', 'LLM-as-a-Judge', 'Data Drift', 'Test Suites', 'Vector Indexing', 'Explainable Ranking'],
+  },
+  {
+    title: 'Frontend & Mobile',
+    icon: Server,
+    gradient: 'from-indigo-500 to-purple-500',
+    skills: ['React', 'Next.js App Router', 'React Native/Expo', 'Angular', 'Jetpack Compose', 'Material 3', 'Tailwind CSS', 'Chart.js', 'Leaflet.js', 'React Navigation'],
+  },
+  {
+    title: 'Backend & APIs',
+    icon: Cloud,
+    gradient: 'from-cyan-500 to-blue-500',
+    skills: ['Node.js', 'Express', 'NestJS', 'Flask', 'FastAPI', 'REST', 'WebSockets', 'Socket.io', 'JWT', 'Auth.js', 'Stripe Webhooks'],
   },
   {
     title: 'Databases',
     icon: Database,
     gradient: 'from-emerald-500 to-teal-500',
-    skills: ['MongoDB', 'PostgreSQL', 'SQLite', 'BigQuery', 'SQL', 'Room DB', 'TypeORM'],
+    skills: ['MongoDB', 'PostgreSQL', 'SQLite', 'Prisma', 'TypeORM', 'Room', 'BigQuery', 'DataStore'],
   },
   {
-    title: 'Cloud',
-    icon: Cloud,
-    gradient: 'from-sky-500 to-blue-500',
-    skills: ['GCP', 'Vertex AI', 'AWS', 'Docker', 'Git', 'Netlify', 'Vercel', 'Railway', 'Render'],
-  },
-  {
-    title: 'Fundamentals',
+    title: 'Cloud & DevOps',
     icon: Target,
+    gradient: 'from-sky-500 to-blue-500',
+    skills: ['GCP', 'Vertex AI', 'Cloud Functions', 'BigQuery', 'Docker', 'GitHub Actions', 'Railway', 'Netlify', 'Render', 'Fly.io', 'Vercel', 'Google Earth Engine'],
+  },
+  {
+    title: 'Systems & Architecture',
+    icon: Zap,
     gradient: 'from-amber-500 to-orange-500',
-    skills: ['DSA', 'OOP', 'System Design', 'MVVM', 'Agile', 'C++', 'Java', 'Kotlin', 'Python'],
+    skills: ['MVVM', 'Async/Background Workers', 'SQLite Transactions', 'Retry/Backoff', 'DLQ', 'BLE Advertising/GATT', 'Distributed Propagation', 'CI/CD', 'Security Headers'],
   },
 ];
 
@@ -93,7 +105,7 @@ export default function Skills() {
             textClassName="text-white/70"
             wordAnimationEnd="bottom center"
           >
-            From full-stack web applications to AI-powered research systems — I build with React, Node.js, Python, PyTorch, FastAPI, Docker, and cloud-native tools across the entire stack.
+            From agentic AI systems and LLM pipelines to full-stack web applications and mobile development — I build production-grade systems across AI/ML, cloud infrastructure, and modern web technologies.
           </ScrollReveal>
         </div>
 
