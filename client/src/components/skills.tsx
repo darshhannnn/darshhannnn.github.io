@@ -6,7 +6,7 @@ const sections = [
     title: 'Languages',
     icon: Cpu,
     gradient: 'from-indigo-500 to-purple-500',
-    skills: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'SQL', 'Java', 'C++'],
+    skills: ['Python', 'JavaScript', 'Java', 'C++', 'SQL'],
   },
   {
     title: 'AI / ML & LLM Systems',
@@ -15,28 +15,28 @@ const sections = [
     skills: ['PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'Gemini API', 'Ollama', 'Sentence-Transformers', 'FAISS', 'ChromaDB', 'SARIMA / LSTM', 'OpenCV'],
   },
   {
-    title: 'Frontend & Mobile',
+    title: 'Frontend',
     icon: Server,
     gradient: 'from-indigo-500 to-purple-500',
-    skills: ['React', 'Next.js', 'React Native / Expo', 'Jetpack Compose', 'Tailwind CSS', 'Material 3'],
+    skills: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML5 / CSS3'],
   },
   {
     title: 'Backend & Databases',
     icon: Database,
     gradient: 'from-emerald-500 to-teal-500',
-    skills: ['FastAPI', 'Node.js / Express', 'NestJS', 'Flask', 'Django REST', 'PostgreSQL', 'MongoDB', 'SQLite', 'Prisma', 'Drizzle ORM'],
+    skills: ['FastAPI', 'Node.js', 'Express.js', 'Django REST', 'REST APIs', 'PostgreSQL', 'MongoDB'],
   },
   {
     title: 'Cloud & DevOps',
     icon: Cloud,
     gradient: 'from-sky-500 to-blue-500',
-    skills: ['AWS (Lambda, EC2, Step Functions, DynamoDB, API Gateway, S3, Cognito)', 'GCP (Cloud Functions, BigQuery, Vertex AI)', 'Docker', 'GitHub Actions'],
+    skills: ['AWS (Lambda, EC2, Step Functions, DynamoDB, API Gateway, S3, Cognito)', 'GCP (Cloud Functions, Vertex AI)', 'Docker', 'Git / GitHub'],
   },
   {
-    title: 'Cybersecurity & Systems',
+    title: 'Cybersecurity',
     icon: Shield,
     gradient: 'from-amber-500 to-orange-500',
-    skills: ['IEC 62443 (OT / ICS)', 'Modbus/TCP', 'Passive IDS', 'Android BLE / GATT', 'Async Job Queues', 'Auth.js / JWT', 'Stripe Webhooks'],
+    skills: ['IEC 62443 (OT / ICS)', 'Modbus/TCP', 'Passive IDS', 'OT Network Segmentation'],
   },
 ];
 
@@ -60,7 +60,7 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* Compact 2-column grid of 6 focused skill groups */}
+        {/* Compact 3-column grid of 6 focused skill groups */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sections.map((section, i) => {
             const { ref, isVisible } = useScrollReveal({ threshold: 0.2 });
