@@ -118,7 +118,7 @@ export default function Hero() {
           className="flex flex-wrap items-center justify-center gap-3 mb-8"
           style={fadeIn(mounted, 0.35)}
         >
-          {['AI/ML Engineer', 'Full-Stack Developer', 'Agentic AI Systems'].map((title, i) => (
+          {['AI/ML Engineer', 'Full-Stack Developer', 'ICS Security Researcher'].map((title, i) => (
             <span key={i} className="flex items-center gap-3">
               <span className="text-xl sm:text-2xl font-medium text-white/60">{title}</span>
               {i < 2 && <span className="text-indigo-500/50">·</span>}
@@ -132,9 +132,9 @@ export default function Hero() {
           style={fadeIn(mounted, 0.5)}
         >
           Building at the intersection of{' '}
-          <span className="text-cyan-400 font-medium">agentic AI systems</span>,{' '}
-          <span className="text-purple-400 font-medium">LLM applications</span>, and{' '}
-          <span className="text-indigo-400 font-medium">production-grade full-stack products</span>.
+          <span className="text-cyan-400 font-medium">applied AI &amp; LLM systems</span>,{' '}
+          <span className="text-purple-400 font-medium">ICS/OT cybersecurity</span>, and{' '}
+          <span className="text-indigo-400 font-medium">full-stack &amp; cloud applications</span>.
         </p>
 
         {/* Buttons */}
@@ -146,10 +146,10 @@ export default function Hero() {
             View Work
             <ArrowRight className="w-4 h-4" />
           </button>
-          <button className="btn btn-ghost">
+          <a href="/resume.pdf" download="Darshan_Borimalla_Resume.pdf" className="btn btn-ghost">
             <Download className="w-4 h-4" />
             Resume
-          </button>
+          </a>
           <button onClick={() => scrollTo('contact')} className="btn btn-ghost">
             <Mail className="w-4 h-4" />
             Contact
@@ -161,7 +161,7 @@ export default function Hero() {
           {[
             { icon: Linkedin, href: 'https://linkedin.com/in/darshan-borimalla', label: 'LinkedIn' },
             { icon: Github, href: 'https://github.com/darshhannnn', label: 'GitHub' },
-            { icon: Mail, href: 'mailto:darshankumarb3@gmail.com', label: 'Email' },
+            { icon: Mail, href: 'mailto:darshanborimalla@gmail.com', label: 'Email' },
           ].map((social, i) => (
             <a
               key={i}

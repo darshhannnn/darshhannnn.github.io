@@ -8,6 +8,7 @@ interface Project {
   title: string;
   subtitle: string;
   description: string;
+  highlights?: string[];
   image: string;
   tags: string[];
   github?: string;
@@ -247,7 +248,7 @@ export default function ProjectDetailPanel({ project, onClose }: ProjectDetailPa
         </div>
 
         {/* CardNav-style 3-card grid */}
-        <div className="grid grid-cols-3 gap-2.5 p-3 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 p-3 pt-1">
           {infoCards.map((card, idx) => {
             const refs = [card1Ref, card2Ref, card3Ref];
             return (
@@ -268,6 +269,23 @@ export default function ProjectDetailPanel({ project, onClose }: ProjectDetailPa
             );
           })}
         </div>
+
+        {/* Verified implementation highlights */}
+        {project.highlights && project.highlights.length > 0 && (
+          <div className="px-3 pb-3">
+            <div className="rounded-xl p-4" style={{ backgroundColor: '#141720', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div className="text-sm font-semibold text-white/80 mb-2.5">Implementation Highlights</div>
+              <ul className="space-y-2">
+                {project.highlights.map((bullet, i) => (
+                  <li key={i} className="text-xs sm:text-sm text-white/65 leading-relaxed flex items-start gap-2">
+                    <span className="text-indigo-400 mt-1">▸</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
 
         <div className="h-3" />
       </div>

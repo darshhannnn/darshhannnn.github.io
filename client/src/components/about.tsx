@@ -2,28 +2,28 @@ import { GraduationCap, Award, MapPin, Download, BookOpen, Trophy } from 'lucide
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
 
 const stats = [
-  { label: 'Projects Shipped', value: '27+', icon: Award, gradient: 'from-indigo-500 to-purple-500' },
-  { label: 'IEEE Papers', value: '2', icon: BookOpen, gradient: 'from-cyan-500 to-blue-500' },
-  { label: 'HackerRank Rank', value: '#826', icon: Trophy, gradient: 'from-amber-500 to-orange-500' },
+  { label: 'Public GitHub Repos', value: '34+', icon: Award, gradient: 'from-indigo-500 to-purple-500' },
+  { label: 'IEEE Conference Papers', value: '2', icon: BookOpen, gradient: 'from-cyan-500 to-blue-500' },
+  { label: 'HackerRank Orchestrate', value: '#826', icon: Trophy, gradient: 'from-amber-500 to-orange-500' },
 ];
 
 const highlights = [
   {
     icon: GraduationCap,
     title: 'Education',
-    description: 'B.Tech CSE @ Amrita Vishwa Vidyapeetham — CGPA 7.8/10 (2022–2026)',
+    description: 'B.Tech CSE @ Amrita Vishwa Vidyapeetham — CGPA 7.8/10.0 (2022–2026) • Intermediate @ Sri Chaitanya Junior College — 98% (2019–2021)',
     gradient: 'from-indigo-500 to-purple-500',
   },
   {
     icon: Award,
-    title: 'Publications',
-    description: 'IEEE ICCCNT 2025 (IIT Indore) • CICN 2025 (NIT Goa)',
+    title: 'IEEE Conference Papers',
+    description: 'ICCCNT 2025 (IIT Indore, Paper ID 1395): Self-Attention 1D CNN Malware Detection • CICN 2025 (NIT Goa, Paper ID 1571179702): Genetic Algorithms on Instagram Graph',
     gradient: 'from-emerald-500 to-teal-500',
   },
   {
     icon: Trophy,
-    title: 'Achievements',
-    description: 'HackRx 6.0 Participant • HackerRank #826/1,773 • AeroHack Participant',
+    title: 'Certifications & Hackathons',
+    description: 'AWS Academy Cloud Foundations • Google AI for App Deployment • HackerRank Orchestrate (#826/1,773) • HackRx 6.0 • Teliport S3 • Hacknite 2026 • AeroHack',
     gradient: 'from-amber-500 to-orange-500',
   },
 ];
@@ -55,16 +55,15 @@ export default function About() {
                 AI/ML Engineer, Full-Stack Developer, and ICS Security Researcher based in Hyderabad, India.
               </p>
               <p>
-                Currently completing a B.Tech in CSE at Amrita Vishwa Vidyapeetham (CGPA 7.8/10.0, 2022–2026), 
-                I build at the intersection of machine learning, agentic AI systems, and production-grade full-stack products.
-                I've shipped 27+ projects spanning LLM-powered document processing, anomaly detection, SaaS infrastructure,
-                mobile applications, and cloud-native systems.
+                Completing a B.Tech in Computer Science and Engineering at Amrita Vishwa Vidyapeetham (CGPA 7.8/10.0, 2022–2026), 
+                I build across applied AI/ML, LLM and retrieval pipelines, ICS/OT cybersecurity, AWS serverless workflows,
+                full-stack SaaS foundations, and Android/BLE systems.
               </p>
               <p>
-                Published IEEE researcher — primary paper at ICCCNT 2025 (IIT Indore) on
-                "Interpretable Malware Detection Using a Self-Attention Augmented 1D CNN", and second paper
-                at CICN 2025 (NIT Goa). Ranked #826/1,773 at HackerRank Orchestrate June 2026 for building and deploying AI agents.
-                Participated in HackRx 6.0 with Parsely AI document processing platform.
+                Presented two IEEE conference papers: at ICCCNT 2025 (IIT Indore) on
+                "Interpretable Malware Detection Using a Self-Attention Augmented 1D CNN", and at CICN 2025 (NIT Goa) on
+                "Behavior-Aware Influence Maximization using Genetic Algorithms on Instagram Social Graph". Ranked #826 of 1,773 at
+                HackerRank Orchestrate (June 2026) and built Parsely AI for HackRx 6.0.
               </p>
             </div>
 
@@ -76,14 +75,14 @@ export default function About() {
               </div>
               <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl glass">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span className="text-sm text-white/60">Open to opportunities</span>
+                <span className="text-sm text-white/60">AWS Cloud Intern @ F13 Technologies</span>
               </div>
             </div>
 
-            <button className="btn btn-primary">
+            <a href="/resume.pdf" download="Darshan_Borimalla_Resume.pdf" className="btn btn-primary">
               <Download className="w-4 h-4" />
               Download Resume
-            </button>
+            </a>
           </div>
 
           {/* Image */}

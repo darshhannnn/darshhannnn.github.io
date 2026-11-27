@@ -1,76 +1,42 @@
-import { Code, Server, Brain, Cloud, Database, Target, Zap, Cpu } from 'lucide-react';
+import { Server, Brain, Cloud, Database, Zap, Cpu, Shield } from 'lucide-react';
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
-import ScrollReveal from './ScrollReveal';
-
-const categories = [
-  {
-    icon: Brain,
-    title: 'AI / LLM / NLP',
-    description: 'Applied AI systems, RAG, local inference',
-    gradient: 'from-indigo-500 to-purple-500',
-  },
-  {
-    icon: Server,
-    title: 'Full-Stack / SaaS',
-    description: 'Web apps, APIs, auth, payments, databases',
-    gradient: 'from-cyan-500 to-blue-500',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud / Data Platforms',
-    description: 'Cloud-native ingestion, analytics, monitoring',
-    gradient: 'from-emerald-500 to-teal-500',
-  },
-];
 
 const sections = [
   {
     title: 'Languages',
     icon: Cpu,
     gradient: 'from-indigo-500 to-purple-500',
-    skills: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Java', 'C++', 'SQL'],
+    skills: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'SQL', 'Java', 'C++'],
   },
   {
-    title: 'AI / ML',
+    title: 'AI / ML & LLM Systems',
     icon: Brain,
     gradient: 'from-purple-500 to-pink-500',
-    skills: ['TensorFlow/Keras', 'PyTorch', 'scikit-learn', 'SARIMA', 'LSTM Autoencoders', 'MobileNetV2', 'Sentence-Transformers', 'Hugging Face Transformers', 'Gemini API', 'OpenAI API', 'Ollama', 'spaCy', 'NLTK', 'pandas', 'NumPy', 'OpenCV'],
-  },
-  {
-    title: 'Retrieval & Evaluation',
-    icon: Zap,
-    gradient: 'from-cyan-500 to-blue-500',
-    skills: ['FAISS', 'ChromaDB', 'Semantic Search', 'Hybrid Retrieval', 'LLM-as-a-Judge', 'Data Drift', 'Test Suites', 'Vector Indexing', 'Explainable Ranking'],
+    skills: ['PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'Gemini API', 'Ollama', 'Sentence-Transformers', 'FAISS', 'ChromaDB', 'SARIMA / LSTM', 'OpenCV'],
   },
   {
     title: 'Frontend & Mobile',
     icon: Server,
     gradient: 'from-indigo-500 to-purple-500',
-    skills: ['React', 'Next.js App Router', 'React Native/Expo', 'Angular', 'Jetpack Compose', 'Material 3', 'Tailwind CSS', 'Chart.js', 'Leaflet.js', 'React Navigation'],
+    skills: ['React', 'Next.js', 'React Native / Expo', 'Jetpack Compose', 'Tailwind CSS', 'Material 3'],
   },
   {
-    title: 'Backend & APIs',
-    icon: Cloud,
-    gradient: 'from-cyan-500 to-blue-500',
-    skills: ['Node.js', 'Express', 'NestJS', 'Flask', 'FastAPI', 'REST', 'WebSockets', 'Socket.io', 'JWT', 'Auth.js', 'Stripe Webhooks'],
-  },
-  {
-    title: 'Databases',
+    title: 'Backend & Databases',
     icon: Database,
     gradient: 'from-emerald-500 to-teal-500',
-    skills: ['MongoDB', 'PostgreSQL', 'SQLite', 'Prisma', 'TypeORM', 'Room', 'BigQuery', 'DataStore'],
+    skills: ['FastAPI', 'Node.js / Express', 'NestJS', 'Flask', 'Django REST', 'PostgreSQL', 'MongoDB', 'SQLite', 'Prisma', 'Drizzle ORM'],
   },
   {
     title: 'Cloud & DevOps',
-    icon: Target,
+    icon: Cloud,
     gradient: 'from-sky-500 to-blue-500',
-    skills: ['GCP', 'Vertex AI', 'Cloud Functions', 'BigQuery', 'Docker', 'GitHub Actions', 'Railway', 'Netlify', 'Render', 'Fly.io', 'Vercel', 'Google Earth Engine'],
+    skills: ['AWS (Lambda, EC2, Step Functions, DynamoDB, API Gateway, S3, Cognito)', 'GCP (Cloud Functions, BigQuery, Vertex AI)', 'Docker', 'GitHub Actions'],
   },
   {
-    title: 'Systems & Architecture',
-    icon: Zap,
+    title: 'Cybersecurity & Systems',
+    icon: Shield,
     gradient: 'from-amber-500 to-orange-500',
-    skills: ['MVVM', 'Async/Background Workers', 'SQLite Transactions', 'Retry/Backoff', 'DLQ', 'BLE Advertising/GATT', 'Distributed Propagation', 'CI/CD', 'Security Headers'],
+    skills: ['IEC 62443 (OT / ICS)', 'Modbus/TCP', 'Passive IDS', 'Android BLE / GATT', 'Async Job Queues', 'Auth.js / JWT', 'Stripe Webhooks'],
   },
 ];
 
@@ -90,48 +56,12 @@ export default function Skills() {
             Tech <span className="text-gradient">Stack</span>
           </h2>
           <p className="section-subtitle">
-            Full-stack, AI/ML, mobile, and cloud technologies
+            Core technologies across AI/ML, full-stack, cloud, and cybersecurity
           </p>
         </div>
 
-        {/* ScrollReveal statement */}
-        <div className="mb-16 max-w-4xl mx-auto">
-          <ScrollReveal
-            baseOpacity={0}
-            enableBlur={true}
-            baseRotation={4}
-            blurStrength={8}
-            containerClassName=""
-            textClassName="text-white/70"
-            wordAnimationEnd="bottom center"
-          >
-            From agentic AI systems and LLM pipelines to full-stack web applications and mobile development — I build production-grade systems across AI/ML, cloud infrastructure, and modern web technologies.
-          </ScrollReveal>
-        </div>
-
-        {/* Category cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
-          {categories.map((cat, i) => {
-            const { ref, isVisible } = useScrollReveal({ threshold: 0.3 });
-            return (
-              <div
-                key={i}
-                ref={ref}
-                className={`card p-8 text-center reveal ${isVisible ? 'active' : ''}`}
-                style={{ transitionDelay: `${i * 0.1}s` }}
-              >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center mx-auto mb-4`}>
-                  <cat.icon className="w-7 h-7 text-white" />
-                </div>
-                <h3 className="font-semibold text-white mb-2">{cat.title}</h3>
-                <p className="text-sm text-white/40">{cat.description}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Skill sections */}
-        <div className="space-y-8">
+        {/* Compact 2-column grid of 6 focused skill groups */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sections.map((section, i) => {
             const { ref, isVisible } = useScrollReveal({ threshold: 0.2 });
             return (
@@ -139,17 +69,17 @@ export default function Skills() {
                 key={i}
                 ref={ref}
                 className={`card p-6 reveal ${isVisible ? 'active' : ''}`}
-                style={{ transitionDelay: `${i * 0.05}s` }}
+                style={{ transitionDelay: `${(i % 3) * 0.08}s` }}
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${section.gradient} flex items-center justify-center`}>
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${section.gradient} flex items-center justify-center flex-shrink-0`}>
                     <section.icon className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="font-semibold text-white">{section.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {section.skills.map((skill, j) => (
-                    <span key={j} className="skill-tag">{skill}</span>
+                    <span key={j} className="skill-tag text-xs py-1.5 px-3">{skill}</span>
                   ))}
                 </div>
               </div>

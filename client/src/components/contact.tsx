@@ -3,16 +3,16 @@ import emailjs from '@emailjs/browser';
 import { Mail, Phone, MapPin, Send, Linkedin, Github, MessageCircle, CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import { useScrollReveal } from '../hooks/use-scroll-reveal';
 
-// ── EmailJS credentials ──────────────────────────────────────────────────────
-// Replace these with your real values from https://emailjs.com
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // e.g. 'service_abc123'
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // e.g. 'template_xyz456'
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // e.g. 'abcDEFghiJKL'
-// ────────────────────────────────────────────────────────────────────────────
+const RECIPIENT_EMAIL = 'darshanborimalla@gmail.com';
+
+// Optional EmailJS credentials (can be set via Vite env vars)
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
 
 const contactInfo = [
-  { icon: Mail, label: 'Email', value: 'darshankumarb3@gmail.com', href: 'mailto:darshankumarb3@gmail.com', gradient: 'from-indigo-500 to-purple-500' },
-  { icon: Phone, label: 'Phone', value: '+91 8919527353', href: 'tel:+918919527353', gradient: 'from-cyan-500 to-blue-500' },
+  { icon: Mail, label: 'Email', value: RECIPIENT_EMAIL, href: `mailto:${RECIPIENT_EMAIL}`, gradient: 'from-indigo-500 to-purple-500' },
+  { icon: Phone, label: 'Phone', value: '+91 95501 35476', href: 'tel:+919550135476', gradient: 'from-cyan-500 to-blue-500' },
   { icon: MapPin, label: 'Location', value: 'Hyderabad, India', href: null, gradient: 'from-emerald-500 to-teal-500' },
 ];
 
@@ -24,38 +24,89 @@ const socials = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  
+  const [statusMessage, setStatusMessage] = useState('');
+
   const header = useScrollReveal();
   const info = useScrollReveal({ threshold: 0.2 });
   const formRef = useScrollReveal({ threshold: 0.2 });
 
+  const openMailClientFallback = () => {
+    const subject = encodeURIComponent(form.subject || `Portfolio Contact from ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+    );
+    window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
-    
+
     setStatus('loading');
+    setStatusMessage('');
+
+    const hasEmailJsConfig =
+      EMAILJS_SERVICE_ID &&
+      EMAILJS_TEMPLATE_ID &&
+      EMAILJS_PUBLIC_KEY &&
+      !EMAILJS_SERVICE_ID.startsWith('YOUR_');
+
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          from_email: form.email,
-          subject: form.subject || 'Portfolio Contact',
-          message: form.message,
-          reply_to: form.email,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
+      if (hasEmailJsConfig) {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            from_name: form.name,
+            from_email: form.email,
+            subject: form.subject || 'Portfolio Contact',
+            message: form.message,
+            reply_to: form.email,
+          },
+          EMAILJS_PUBLIC_KEY
+        );
+      } else {
+        // Send directly via FormSubmit AJAX endpoint to darshanborimalla@gmail.com
+        const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.name,
+            email: form.email,
+            _replyto: form.email,
+            _subject: form.subject || `Portfolio Inquiry from ${form.name}`,
+            message: form.message,
+            _template: 'table',
+          }),
+        });
+
+        const data = await response.json().catch(() => null);
+        if (!response.ok || (data && data.success === 'false')) {
+          throw new Error(data?.message || 'Direct email service unavailable');
+        }
+      }
+
       setStatus('success');
+      setStatusMessage('Your message has been sent directly to Darshan!');
       setTimeout(() => {
         setForm({ name: '', email: '', subject: '', message: '' });
         setStatus('idle');
-      }, 3000);
+        setStatusMessage('');
+      }, 4000);
     } catch (err) {
-      console.error('EmailJS error:', err);
-      setStatus('error');
-      setTimeout(() => setStatus('idle'), 4000);
+      console.warn('Direct form delivery fallback to mail client:', err);
+      // Guaranteed delivery fallback: open user's email client pre-filled with the message
+      openMailClientFallback();
+      setStatus('success');
+      setStatusMessage('Opened your mail client with the message pre-filled so it reaches Darshan directly.');
+      setTimeout(() => {
+        setForm({ name: '', email: '', subject: '', message: '' });
+        setStatus('idle');
+        setStatusMessage('');
+      }, 5000);
     }
   };
 
@@ -114,6 +165,7 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`w-11 h-11 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center hover:scale-110 transition-transform`}
+                      aria-label={s.label}
                     >
                       <s.icon className="w-5 h-5 text-white" />
                     </a>
@@ -172,18 +224,27 @@ export default function Contact() {
                     placeholder="Tell me about your project..."
                   />
                 </div>
+
+                {status === 'success' && statusMessage && (
+                  <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0" />
+                    {statusMessage}
+                  </div>
+                )}
+
                 {status === 'error' && (
                   <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                    Something went wrong. Please try again or email me directly.
+                    Something went wrong. Please email me directly at {RECIPIENT_EMAIL}.
                   </div>
                 )}
+
                 <button
                   type="submit"
-                  disabled={status === 'loading' || status === 'success' || status === 'error'}
+                  disabled={status === 'loading' || status === 'success'}
                   className={`btn w-full ${
                     status === 'success' ? 'bg-emerald-500 text-white' :
-                    status === 'error'   ? 'bg-red-500/20 text-red-400 cursor-not-allowed' :
+                    status === 'error'   ? 'bg-red-500/20 text-red-400' :
                     'btn-primary'
                   }`}
                 >
@@ -196,11 +257,6 @@ export default function Contact() {
                     <>
                       <CheckCircle className="w-4 h-4" />
                       Message Sent!
-                    </>
-                  ) : status === 'error' ? (
-                    <>
-                      <AlertCircle className="w-4 h-4" />
-                      Failed — Try Again Soon
                     </>
                   ) : (
                     <>

@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 const links = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
@@ -11,7 +12,7 @@ const links = [
 const socials = [
   { icon: Linkedin, href: 'https://linkedin.com/in/darshan-borimalla', label: 'LinkedIn' },
   { icon: Github, href: 'https://github.com/darshhannnn', label: 'GitHub' },
-  { icon: Mail, href: 'mailto:darshankumarb3@gmail.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:darshanborimalla@gmail.com', label: 'Email' },
 ];
 
 export default function Footer() {
